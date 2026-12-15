@@ -1,0 +1,53 @@
+{
+  "name": "@vygate/js",
+  "version": "1.0.0",
+  "description": "Official JavaScript and TypeScript loader for VyGate Embedded Checkout and Checkout Kit (SAQ A).",
+  "license": "MIT",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node -e \"import('node:fs').then(fs => fs.writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }, null, 2) + '\\n'))\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "vygate",
+    "payments",
+    "checkout",
+    "payment-orchestration",
+    "pci-dss",
+    "saq-a",
+    "card-fields",
+    "typescript"
+  ],
+  "homepage": "https://vygate.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VyGate/vygate-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VyGate/vygate-js/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
